@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Album</h2>
+<form method="post">
+    <label>Album Title:</label><input type="text" name="albumtitle" required><br>
+    <label>Release Year:</label><input type="number" name="releaseyear"><br>
+
+    <label>Band(s):</label>
+    <!-- allow multiple selection; name must be "bandid" to match getlist -->
+    <select name="bandid" multiple size="5">
+        {% for band in bands %}
+        <option value="{{ band.BandID }}">{{ band.BandName }}</option>
+        {% endfor %}
+    </select>
+    <p><small>Hold Ctrl (Cmd on Mac) to select multiple bands.</small></p>
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
